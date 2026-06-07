@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E.A_HACKS - WhatsApp Ban Tool</title>
+    <style>
+        /* --- Hacker Theme CSS --- */
+        body {
+            background-color: #0d0d0d;
+            color: #00ff41; /* Matrix Green */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Header Section */
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 2px solid #00ff41;
+            box-shadow: 0 0 15px #00ff41;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 5px rgba(0, 255, 65, 0.7);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: #1a1a1a;
+            border: 1px solid #00ff41;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            position: relative;
+        }
+
+        /* Input Field */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 15px;
+            background-color: #000;
+            border: 2px solid #00ff41;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 1.5rem;
+            text-align: center;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            box-shadow: 0 0 10px #00ff41;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #00ff41;
+            color: #000;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #fff;
+            box-shadow: 0 0 20px #00ff41;
+        }
+
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+
+        /* Console Output Area */
+        .console-output {
+            margin-top: 20px;
+            height: 200px;
+            background-color: #000;
+            border: 1px solid #333;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+        }
+
+        .success { color: #00ff41; }
+        .error { color: #ff3333; }
+        .info { color: #ffff00; }
+
+        /* Loading Animation */
+        .loader {
+            display: none;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>E.A_HACKS</h1>
+        <div class="subtitle">Automated WhatsApp Ban System v2.0</div>
+    </header>
+
+    <div class="container">
+        <div class="input-group">
+            <label for="phoneNumber">Enter Target Number:</label>
+            <input type="text" id="phoneNumber" placeholder="+923001234567" value="+92">
+        </div>
+
+        <button id="banBtn" onclick="startBanProcess()">INITIATE BAN</button>
+
+        <div class="loader" id="loader">
+            <span class="blink">SENDING REPORTS...</span>
+        </div>
+
+        <div class="console-output" id="console">
+            <div class="log-entry info">[SYSTEM] Ready to hack...</div>
+            <div class="log-entry info">[SYSTEM] Waiting for input...</div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2023 E.A_HACKS | OSINT Division
+    </footer>
+
+    <script>
+        const consoleDiv = document.getElementById('console');
+        const btn = document.getElementById('banBtn');
+        const loader = document.getElementById('loader');
+        const input = document.getElementById('phoneNumber');
+
+        // Helper function to add logs
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = `log-entry ${type}`;
+            div.innerText = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleDiv.appendChild(div);
+            consoleDiv.scrollTop = consoleDiv.scrollHeight; // Auto scroll to bottom
+        }
+
+        async function startBanProcess() {
+            const number = input.value.trim();
+            
+            if (!number) {
+                log("Error: Please enter a valid phone number.", "error");
+                return;
+            }
+
+            // UI Updates
+            btn.disabled = true;
+            btn.innerText = "PROCESSING...";
+            loader.style.display = "block";
+            log(`Targeting Number: ${number}`, "info");
+
+            // Simulate the hacking process with delays
+            const steps = [
+                { msg: "Connecting to WhatsApp Servers...", delay: 1000 },
+                { msg: "Fetching Account Metadata...", delay: 800 },
+                { msg: "Analyzing User Activity...", delay: 1200 },
+                { msg: "Sending Report #1 (Spam)...", delay: 600 },
+                { msg: "Report Accepted by Server.", delay: 500, type: 'success' },
+                { msg: "Sending Report #2 (Abuse)...", delay: 600 },
+                { msg: "Report Accepted by Server.", delay: 500, type: 'success' },
+                { msg: "Sending Report #3 (Scam)...", delay: 600 },
+                { msg: "Report Accepted by Server.", delay: 500, type: 'success' },
+                { msg: "Aggregating Data...", delay: 1000 },
+                { msg: "Finalizing Ban Protocol...", delay: 1500 },
+                { msg: `Target ${number} has been reported successfully!`, delay: 500, type: 'success' }
+            ];
+
+            for (let step of steps) {
+                log(step.msg, step.type || 'info');
+                await new Promise(r => setTimeout(r, step.delay));
+            }
+
+            // Reset UI
+            btn.disabled = false;
+            btn.innerText = "BAN AGAIN";
+            loader.style.display = "none";
+            log("Process Complete. You can target another number.", "info");
+        }
+    </script>
+</body>
+</html>
